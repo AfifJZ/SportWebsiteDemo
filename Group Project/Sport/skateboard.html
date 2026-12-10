@@ -1,171 +1,269 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-MY">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Righteous&display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Righteous&display=swap"
-        rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600&display=swap" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Righteous&display=swap"
-        rel="stylesheet">
-    <link rel="icon" href="../Assets/Image/logo.png" type="image/icon type">
-    <link rel="stylesheet" href="../Assets/css/Home.css">
-    <link rel="stylesheet" href="../Assets/css/Detail.css">
-    <title>Firehawk - Ignite Your Limits</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skateboarding session | Firehawk</title>
+  <meta name="description" content="A 90 minute skatepark session covering stance, pushing, turning and stopping. RM 80 per person. Minimum age 8 years.">
+  <meta name="theme-color" content="#f6f3ec">
+  <link rel="icon" href="../Assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../Assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../Assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../Assets/css/site.css">
+  <script src="../Assets/js/site.js" defer></script>
 </head>
-
 <body>
-    <div class="container">
-        <!-- First section -->
-        <div class="firstBox">
-            <img oncontextmenu="return false;" src="../Assets/Image/bg.jpg">
-            <div class="header">
-                <div class="logo">
-                    <a href="../Home/home.html">Fire Hawk</a>
-                </div>
-                <div class="nav-links">
-                    <div class="dropdown">
-                        <span>Sports</span>
-                        <div class="dropdown-content">
-                            <a href="../Detail/LandBased.html">Land-Based</a>
-                            <a href="../Detail/WaterBased.html">Water-Based</a>
-                            <a href="../Detail/AirBased.html">Air-Based</a>
-                        </div>
-                    </div>
-                    <!-- <a href="../Events/events.html">Events</a> -->
-                    <a href="../Tips/tips.html">Safety Tips</a>
-                    <a href="../Contact/contact.html">Contact Us</a>
-                    <a href="../About/about.html">About Us</a>
-                </div>
-                <div class="contact-button">
-                    <a href="../Login/login.html">Login</a>
-                </div>
-            </div>
-            <div class="top-bgg-title-box">
-                <h1 class="top-bgg-title">Ignite Your Potential, <br> Unlock Your Fear.</h1>
-            </div>
-        </div>
-
-        <div class="video-tour-box">
-            <h1>
-                <b>Skateboarding: Mastering Tricks on Wheels</b>
-                <br><br>
-            </h1>
-            <video muted loop autoplay src="../Assets/Image/skate.mp4" width="900"></video><br>
-        </div>
-        <!-- More Info Section -->
-        <div class="articleBox">
-
-            <p align="justify">
-                Skateboarding is an action-packed sport that blends creativity, skill, and athleticism. Using a
-                skateboard—a deck mounted on four wheels—riders perform tricks, glide through streets, or race on ramps
-                and skateparks. Originating in California during the 1950s, skateboarding has evolved into a global
-                phenomenon, influencing fashion, music, and pop culture.
-                <br><br><br>
-                Skateboarding offers challenges for all skill levels. Beginners often start by learning to balance and
-                cruise, while experienced riders master complex tricks like ollies, kickflips, and aerial stunts. It’s
-                an excellent workout that builds balance, coordination, and core strength. Beyond its physical benefits,
-                skateboarding is a creative outlet and a way to connect with a community that values individuality and
-                self-expression.
-
-            </p>
-            <button id="openModal"
-                style="display: block; margin: 20px auto; padding: 10px 20px; background-color: #E23A48; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">
-                Try Now
-            </button>
-        </div>
-
-        <div class="forthBox">
-            <div class="forthBox-left">
-                <p>&#169; Firehawk <br>All rights reserved</p>
-            </div>
-            <div class="forthBox-right">
-                <p>Our Social</p>
-                <div icon-container>
-                    <a href="https://www.facebook.com" target="_blank">
-                        <img src="../Assets/icon/facebook.png" width="40" height="35">
-                    </a>
-                    <a href="https://twitter.com" target="_blank">
-                        <img src="../Assets/icon/twitter.png" width="40" height="35">
-                    </a>
-                    <a href="https://www.instagram.com" target="_blank">
-                        <img src="../Assets/icon/instagram.png" width="40" height="35">
-                    </a>
-                </div>
-            </div>
-        </div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
+      <button class="btn btn--ghost btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li class="has-menu">
+            <button class="menu-button" type="button" aria-expanded="false" aria-controls="sports-menu">Sports <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <ul id="sports-menu" class="submenu" hidden>
+              <li class="group-label"><a href="../Detail/WaterBased.html">Water sports</a></li>
+              <li><a href="../Sport/surfing.html">Surfing</a></li>
+              <li><a href="../Sport/kayaking.html">Kayaking</a></li>
+              <li><a href="../Sport/snorkelling.html">Snorkelling</a></li>
+              <li class="group-label"><a href="../Detail/LandBased.html">Land sports</a></li>
+              <li><a href="../Sport/rockclimbing.html">Rock climbing</a></li>
+              <li><a href="../Sport/skateboard.html" aria-current="page">Skateboarding</a></li>
+              <li><a href="../Sport/motorcross.html">Motocross</a></li>
+              <li class="group-label"><a href="../Detail/AirBased.html">Air sports</a></li>
+              <li><a href="../Sport/skydiving.html">Tandem skydiving</a></li>
+            </ul>
+          </li>
+          <li><a class="nav-link" href="../Tips/tips.html">Safety</a></li>
+          <li><a class="nav-link" href="../About/about.html">About</a></li>
+          <li><a class="nav-link" href="../Contact/contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn--small" href="../Home/home.html#sports">Book a session</a>
+      </nav>
     </div>
+  </header>
+  <main id="main">
 
-    <div class="modal" id="bookingModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Book Your Adventure</h2>
-            </div>
-            <div class="modal-body">
-                <input type="text" id="name" placeholder="Enter Your Name" required>
-                <input type="email" id="email" placeholder="Enter Your Email" required>
-                <select id="sport" required>
-                    <option value="" disabled selected>Select a Sport</option>
-                    <option value="kayaking">Kayaking</option>
-                    <option value="surfing">Surfing</option>
-                    <option value="motor_cross">Motor Cross</option>
-                    <option value="rock_climbing">Rock Climbing</option>
-                    <option value="skateboarding">Skateboarding</option>
-                    <option value="skydiving">Skydiving</option>
-                </select>
-                <input type="date" id="date" required>
-                <p><strong>Price: RM 100</strong></p>
-            </div>
-            <div class="modal-footer">
-                <button class="submit-btn" onclick="submitBooking()">Submit</button>
-                <button class="close-btn" id="closeModal">Close</button>
-            </div>
+    <section class="page-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="../Home/home.html">Home</a></li><li><a href="../Detail/LandBased.html">Land sports</a></li><li aria-current="page">Skateboarding</li></ol></nav>
+        <h1>Skateboarding</h1>
+        <p class="lead">A 90 minute skatepark session covering stance, pushing, turning and stopping.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap sport-layout">
+        <div>
+          <figure>
+            <img src="../Assets/Image/1.jpg" alt="Skateboarder riding up the wall of a concrete bowl" width="1600" height="900">
+          </figure>
+          <h2>About the session</h2>
+          <p>Skateboarding started in California in the 1950s and is now an Olympic sport. You do not need to learn tricks to enjoy it: most first sessions focus on rolling, steering and stopping with control.</p>
+          <p>Sessions run at a public skatepark early in the day, when it is quieter. Riders who already skate can work on drop-ins and basic ollies.</p>
+
+          <h2>What you will do</h2>
+          <ol>
+            <li>Finding your stance and foot position.</li>
+            <li>Pushing and riding in a straight line.</li>
+            <li>Carving turns and kick turns.</li>
+            <li>Stopping safely and falling safely.</li>
+          </ol>
+
+          <h2>What is included</h2>
+          <ul>
+            <li>Skateboard</li>
+            <li>Helmet</li>
+            <li>Knee, elbow and wrist pads</li>
+          </ul>
+
+          <h2>Before you book</h2>
+          <ul>
+            <li>Wear flat soled trainers.</li>
+            <li>Riders under 18 need a parent or guardian to sign the consent form.</li>
+          </ul>
+          <p>Read the <a href="../Tips/tips.html">safety guidance</a> and the <a href="../Legal/refund.html">Refund Policy</a> before you book.</p>
+
+          <div class="video-block">
+            <h2>Video</h2>
+            <video controls preload="none" poster="../Assets/Image/1.jpg" width="1600" height="900" aria-describedby="skateboarding-video-desc">
+              <source src="../Assets/Image/skate.mp4" type="video/mp4">
+              Your browser cannot play this video.
+            </video>
+            <p class="small" id="skateboarding-video-desc">Short clip of skateboarding, no sound. The video does not play until you press play.</p>
+          </div>
         </div>
+
+        <aside class="details-box" aria-labelledby="details-title">
+          <h2 id="details-title">Session details</h2>
+          <dl>
+            <div><dt>Duration</dt><dd>90 minutes</dd></div>
+            <div><dt>Minimum age</dt><dd>8 years</dd></div>
+            <div><dt>Group size</dt><dd>Up to 6</dd></div>
+            <div><dt>Price</dt><dd>RM 80 per person</dd></div>
+          </dl>
+          <button class="btn" type="button" data-book="skateboarding">Request a booking</button>
+          <p class="small">No payment now. We confirm the date by email first.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--sand" aria-labelledby="others-title">
+      <div class="wrap">
+        <h2 id="others-title">Other land sports</h2>
+        <ul class="cards">
+          <li class="card">
+            <img src="../Assets/Image/11.jpg" alt="Climber standing on a rocky ledge above a forested valley" loading="lazy" width="1600" height="1067">
+            <div class="card-body">
+              <h3><a href="../Sport/rockclimbing.html">Rock climbing</a></h3>
+              <p>A half day introduction on an outdoor crag, climbing on a top rope that your instructor controls.</p>
+              <dl class="card-meta">
+                <dt>Duration</dt><dd>4 hours</dd>
+                <dt>Price</dt><dd>RM 130</dd>
+              </dl>
+            </div>
+          </li>
+          <li class="card">
+            <img src="../Assets/Image/3.jpg" alt="Two motocross riders in the air over a dirt jump" loading="lazy" width="1600" height="1067">
+            <div class="card-body">
+              <h3><a href="../Sport/motorcross.html">Motocross</a></h3>
+              <p>A half day of off-road riding on a closed training track, on bikes sized to your height.</p>
+              <dl class="card-meta">
+                <dt>Duration</dt><dd>4 hours</dd>
+                <dt>Price</dt><dd>RM 280</dd>
+              </dl>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <dialog id="booking-dialog" class="booking" aria-labelledby="booking-title">
+      <div class="dialog-head">
+        <h2 id="booking-title">Request a booking</h2>
+        <button class="btn btn--ghost btn--small" type="button" data-close>Close</button>
+      </div>
+      <div class="dialog-body">
+        <p class="small">This is a demo form. Nothing you type is sent or saved.</p>
+        <form class="form" data-demo-form data-success="Demo only: this request was not sent and nothing was saved. On a live site you would get an email within 2 working days to confirm the date and take payment.">
+          <p class="required-note">All fields are required unless marked optional.</p>
+          <div class="field">
+            <label for="b-name">Full name</label>
+            <input id="b-name" name="name" type="text" autocomplete="name" maxlength="80" required data-label="your full name" aria-describedby="b-name-error">
+            <span class="error" id="b-name-error"></span>
+          </div>
+          <div class="field">
+            <label for="b-email">Email</label>
+            <input id="b-email" name="email" type="email" autocomplete="email" maxlength="120" required data-label="your email" aria-describedby="b-email-hint b-email-error">
+            <span class="hint" id="b-email-hint">We send the booking confirmation here.</span>
+            <span class="error" id="b-email-error"></span>
+          </div>
+          <div class="field">
+            <label for="b-sport">Session</label>
+            <select id="b-sport" name="sport" required data-label="a session" aria-describedby="b-sport-error">
+              <option value="">Choose a session</option>
+              <option value="surfing">Surfing (RM 150)</option>
+              <option value="kayaking">Kayaking (RM 120)</option>
+              <option value="snorkelling">Snorkelling (RM 90)</option>
+              <option value="rock-climbing">Rock climbing (RM 130)</option>
+              <option value="skateboarding" selected>Skateboarding (RM 80)</option>
+              <option value="motocross">Motocross (RM 280)</option>
+              <option value="skydiving">Tandem skydiving (RM 1,500)</option>
+            </select>
+            <span class="error" id="b-sport-error"></span>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="b-date">Preferred date</label>
+              <input id="b-date" name="date" type="date" required data-label="a date" aria-describedby="b-date-error">
+              <span class="error" id="b-date-error"></span>
+            </div>
+            <div class="field">
+              <label for="b-people">Number of people</label>
+              <input id="b-people" name="people" type="number" inputmode="numeric" min="1" max="8" value="1" required data-label="the number of people" aria-describedby="b-people-hint b-people-error">
+              <span class="hint" id="b-people-hint">1 to 8. Larger groups: contact us.</span>
+              <span class="error" id="b-people-error"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="b-notes">Anything we should know? (optional)</label>
+            <textarea id="b-notes" name="notes" maxlength="500" aria-describedby="b-notes-hint"></textarea>
+            <span class="hint" id="b-notes-hint">For example your experience level. Please do not add medical details here: we send a separate health form for sessions that need one.</span>
+          </div>
+          <div class="field check">
+            <input id="b-consent" name="consent" type="checkbox" required data-label="the consent box" aria-describedby="b-consent-error">
+            <label for="b-consent">I have read the <a href="../Legal/terms.html" target="_blank" rel="noopener">Terms and Conditions<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="../Legal/refund.html" target="_blank" rel="noopener">Refund Policy<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="../Legal/privacy.html" target="_blank" rel="noopener">Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</label>
+            <span></span>
+            <span class="error" id="b-consent-error"></span>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="submit">Send booking request</button>
+          </div>
+          <div class="form-status" role="status" tabindex="-1"></div>
+        </form>
+      </div>
+    </dialog>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
+          <address>
+            Firehawk Adventures Sdn. Bhd.<br>
+            Company no. 202401012345 (1234567-X)<br>
+            Unit 3-2, Wisma Contoh<br>Jalan Contoh 1<br>50450 Kuala Lumpur<br>Malaysia<br>
+            <a href="tel:+60300000000">+60 3-0000 0000</a><br>
+            <a href="mailto:hello@firehawk.example">hello@firehawk.example</a>
+          </address>
+        </div>
+        <div>
+          <h2>Sports</h2>
+          <ul>
+            <li><a href="../Sport/surfing.html">Surfing</a></li>
+            <li><a href="../Sport/kayaking.html">Kayaking</a></li>
+            <li><a href="../Sport/snorkelling.html">Snorkelling</a></li>
+            <li><a href="../Sport/rockclimbing.html">Rock climbing</a></li>
+            <li><a href="../Sport/skateboard.html">Skateboarding</a></li>
+            <li><a href="../Sport/motorcross.html">Motocross</a></li>
+            <li><a href="../Sport/skydiving.html">Tandem skydiving</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="../About/about.html">About us</a></li>
+            <li><a href="../Tips/tips.html">Safety guidance</a></li>
+            <li><a href="../Contact/contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="../Legal/terms.html">Terms and Conditions</a></li>
+            <li><a href="../Legal/privacy.html">Privacy Policy</a></li>
+            <li><a href="../Legal/refund.html">Refund Policy</a></li>
+            <li><a href="../Legal/cookies.html">Cookie Policy</a></li>
+            <li><button class="link-button" type="button" data-cookie-settings>Cookie settings</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Firehawk Adventures Sdn. Bhd.</p>
+        <p>Student project and demo website. The company, business details, prices and policies are placeholders and do not describe a real business. Photos and videos are real footage from external sources, credited on the <a href="../About/about.html#credits-title">About page</a>. No AI generated images are used.</p>
+      </div>
     </div>
+  </footer>
 
-    <script>
-        const openModal = document.getElementById("openModal");
-        const closeModal = document.getElementById("closeModal");
-        const modal = document.getElementById("bookingModal");
-
-        openModal.addEventListener("click", () => {
-            modal.style.display = "flex";
-        });
-
-        closeModal.addEventListener("click", () => {
-            modal.style.display = "none";
-        });
-
-        window.onclick = (event) => {
-            if (event.target === modal) {
-                modal.style.display = "none";
-            }
-        };
-
-        function submitBooking() {
-            const name = document.getElementById("name").value;
-            const email = document.getElementById("email").value;
-            const sport = document.getElementById("sport").value;
-            const date = document.getElementById("date").value;
-
-            if (!name || !email || !sport || !date) {
-                alert("Please fill in all the fields!");
-                return;
-            }
-
-            alert(`Thank you, ${name}! Your booking for ${sport} on ${date} has been confirmed. Price: RM 100.`);
-            modal.style.display = "none";
-        }
-    </script>
+  <section id="cookie-banner" class="cookie-banner" aria-labelledby="cookie-title" hidden>
+    <h2 id="cookie-title">Cookies on this site</h2>
+    <p>This site only uses storage it needs to work, such as remembering this choice. There are no analytics or advertising cookies. If optional cookies are added later, they stay off unless you accept them.</p>
+    <div class="btn-row">
+      <button class="btn btn--small" type="button" data-consent="essential">Use essential only</button>
+      <button class="btn btn--small" type="button" data-consent="all">Accept optional cookies</button>
+    </div>
+    <p class="small" style="margin:0.75rem 0 0"><a href="../Legal/cookies.html">Read the Cookie Policy</a></p>
+  </section>
 </body>
-
 </html>
