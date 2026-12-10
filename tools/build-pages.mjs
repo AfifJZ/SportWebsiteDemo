@@ -248,7 +248,7 @@ const SPORTS = [
 // ---------------------------------------------------------------------------
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const MARK = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg>`;
+const MARK = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg>`;
 const CHEVRON = `<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 
 const sportHref = (s) => `../Sport/${s.file}`;
@@ -263,7 +263,9 @@ function head({ title, description }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#f6f3ec">
+  <meta name="theme-color" content="#121a17">
+  <link rel="preload" href="../Assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../Assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../Assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../Assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../Assets/apple-touch-icon.png">
@@ -290,7 +292,7 @@ function header(current) {
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="../Home/home.html">${MARK}<span>${BIZ.brand}</span></a>
-      <button class="btn btn--ghost btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <button class="btn btn--light btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li class="has-menu">
@@ -364,7 +366,7 @@ function footer() {
       <button class="btn btn--small" type="button" data-consent="essential">Use essential only</button>
       <button class="btn btn--small" type="button" data-consent="all">Accept optional cookies</button>
     </div>
-    <p class="small" style="margin:0.75rem 0 0"><a href="../Legal/cookies.html">Read the Cookie Policy</a></p>
+    <a class="btn btn--ghost btn--small btn--block" href="../Legal/cookies.html" style="margin-top:0.75rem">Read the Cookie Policy</a>
   </section>
 </body>
 </html>
@@ -386,15 +388,20 @@ function breadcrumb(items) {
 }
 
 function sportCard(s) {
-  return `<li class="card">
-            <img src="../Assets/Image/${s.card}" alt="${esc(s.cardAlt)}" loading="lazy" width="1600" height="1067">
+  const cat = CATEGORIES[s.category].name.replace(" sports", "");
+  return `<li class="card" data-category="${s.category}">
+            <div class="card-media">
+              <img src="../Assets/Image/${s.card}" alt="${esc(s.cardAlt)}" loading="lazy" width="1600" height="1067">
+              <span class="tag">${cat}</span>
+            </div>
             <div class="card-body">
-              <h3><a href="${sportHref(s)}">${s.name}</a></h3>
+              <h3>${s.name}</h3>
               <p>${s.summary}</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>${s.details.Duration}</dd>
-                <dt>Price</dt><dd>${s.details.Price.replace(" per person", "")}</dd>
+                <div><dt>Duration</dt><dd>${s.details.Duration}</dd></div>
+                <div class="price"><dt>From</dt><dd>${s.details.Price.replace(" per person", "")}</dd></div>
               </dl>
+              <a class="btn btn--block" href="${sportHref(s)}">View session<span class="visually-hidden">: ${s.name}</span></a>
             </div>
           </li>`;
 }
@@ -403,6 +410,29 @@ function sportCards(list) {
   return `<ul class="cards">
           ${list.map(sportCard).join("\n          ")}
         </ul>`;
+}
+
+const ICONS = {
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>`,
+  group: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.3c3.2-.4 6 1.7 6 5"/></svg>`,
+  weather: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17 18z"/><path d="m13 12-2 3.5h3L12 19"/></svg>`,
+};
+
+function banner({ crumbs, title, lead, image, alt, chips }) {
+  const img = image ? `<img src="../Assets/Image/${image}" alt="${esc(alt || "")}" width="1600" height="1067">` : "";
+  const chipList = chips
+    ? `<ul class="chips">${chips.map(([k, v, hot]) => `<li${hot ? ' class="chip--hot"' : ""}>${k ? `<span>${k}</span> ` : ""}${v}</li>`).join("")}</ul>`
+    : "";
+  return `
+    <section class="banner${image ? "" : " banner--plain"}">
+      ${img}
+      <div class="wrap">
+        ${breadcrumb(crumbs)}
+        <h1>${title}</h1>
+        ${lead ? `<p class="lead">${lead}</p>` : ""}
+        ${chipList}
+      </div>
+    </section>`;
 }
 
 const legalLink = (file, label) => `<a href="../Legal/${file}" target="_blank" rel="noopener">${label}<span class="visually-hidden"> (opens in a new tab)</span></a>`;
@@ -415,7 +445,7 @@ function bookingDialog(selected) {
     <dialog id="booking-dialog" class="booking" aria-labelledby="booking-title">
       <div class="dialog-head">
         <h2 id="booking-title">Request a booking</h2>
-        <button class="btn btn--ghost btn--small" type="button" data-close>Close</button>
+        <button class="btn btn--light btn--small" type="button" data-close>Close</button>
       </div>
       <div class="dialog-body">
         <p class="small">This is a demo form. Nothing you type is sent or saved.</p>
@@ -478,19 +508,9 @@ function bookingDialog(selected) {
 // ---------------------------------------------------------------------------
 
 function homePage() {
-  const categories = Object.entries(CATEGORIES)
-    .map(
-      ([key, cat]) => `
-        <div class="category">
-          <div class="category-head">
-            <h3>${cat.name}</h3>
-            <a href="${catHref(key)}">About ${cat.name.toLowerCase()}</a>
-          </div>
-          ${sportCards(SPORTS.filter((s) => s.category === key))}
-        </div>`,
-    )
-    .join("");
-
+  const filters = [["all", "All"], ...Object.entries(CATEGORIES).map(([k, c]) => [k, c.name.replace(" sports", "")])]
+    .map(([k, label], i) => `<button class="filter" type="button" data-filter="${k}" aria-pressed="${i === 0}">${label}</button>`)
+    .join("\n          ");
   page({
     file: "Home/home.html",
     title: "Firehawk | Guided extreme sports sessions in Malaysia",
@@ -499,65 +519,91 @@ function homePage() {
     current: "home",
     body: `
     <section class="hero" aria-labelledby="hero-title">
+      <img src="../Assets/Image/12.jpg" alt="Surfer carving a turn on a wave and throwing spray" width="1600" height="900" fetchpriority="high">
       <div class="wrap">
-        <div>
-          <span class="eyebrow">Guided sessions in Malaysia</span>
-          <h1 id="hero-title">Surfing, climbing, motocross and skydiving lessons in Malaysia</h1>
-          <p class="lead">Seven guided sessions, from a 90 minute skate lesson to a full day tandem skydive. Small groups, all safety gear included, no experience needed.</p>
-          <div class="btn-row">
-            <a class="btn" href="#sports">See sessions and prices</a>
-            <a class="btn btn--ghost" href="../Tips/tips.html">Read the safety guidance</a>
-          </div>
+        <p class="eyebrow">Guided sessions in Malaysia</p>
+        <h1 id="hero-title">Learn to surf, climb, ride <span>and skydive</span></h1>
+        <p class="lead">Seven sessions, from a 90 minute skate lesson to a full day tandem skydive. Small groups, all safety gear included, no experience needed.</p>
+        <div class="btn-row">
+          <a class="btn" href="#sports">See sessions and prices</a>
+          <a class="btn btn--light" href="#safety">How we keep you safe</a>
         </div>
-        <img src="../Assets/Image/12.jpg" alt="Surfer carving a turn on a wave and throwing spray" width="1600" height="900">
       </div>
     </section>
 
-    <section class="section section--sand" aria-labelledby="facts-title">
-      <div class="wrap">
-        <h2 id="facts-title" class="visually-hidden">What every session includes</h2>
-        <ul class="facts">
-          <li><strong>Gear is in the price</strong>Helmets, buoyancy aids, boards, bikes and harnesses. You bring clothes and water.</li>
-          <li><strong>Small groups</strong>Between 4 and 8 people per instructor, depending on the sport. Skydives are one to one.</li>
-          <li><strong>Weather changes are free</strong>If we cancel for weather, you choose a new date or a full refund. <a href="../Legal/refund.html">Refund Policy</a></li>
-        </ul>
-      </div>
+    <section class="facts-band" aria-labelledby="facts-title">
+      <h2 id="facts-title" class="visually-hidden">What every session includes</h2>
+      <ul class="wrap facts">
+        <li>${ICONS.shield}<div><h3>Gear is in the price</h3><p>Helmets, buoyancy aids, boards, bikes and harnesses.</p></div></li>
+        <li>${ICONS.group}<div><h3>Small groups</h3><p>4 to 8 people per instructor. Skydives are one to one.</p></div></li>
+        <li>${ICONS.weather}<div><h3>Free weather changes</h3><p>If we cancel for weather, pick a new date or a full refund.</p></div></li>
+      </ul>
     </section>
 
     <section id="sports" class="section" aria-labelledby="sports-title">
       <div class="wrap">
-        <span class="eyebrow">Sessions</span>
-        <h2 id="sports-title">Choose a session</h2>
-        <p class="lead narrow">Prices are per person. Open a session to see what happens on the day, what to bring and the age limits, then send a booking request.</p>
-        ${categories}
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Sessions</p>
+            <h2 id="sports-title">Pick your session</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Filter sessions by type">
+          ${filters}
+          </div>
+        </div>
+        ${sportCards(SPORTS)}
+        <p class="filter-status visually-hidden" role="status"></p>
       </div>
     </section>
 
     <section class="section section--dark" aria-labelledby="how-title">
       <div class="wrap">
-        <span class="eyebrow">Booking</span>
-        <h2 id="how-title">How booking works</h2>
+        <p class="eyebrow">Booking</p>
+        <h2 id="how-title">Three steps to the water</h2>
         <ol class="steps">
-          <li><h3>Send a request</h3><p>Pick a session and a preferred date. You do not pay anything at this point.</p></li>
-          <li><h3>We confirm</h3><p>Within 2 working days we email to confirm the date, meeting point and price, with a payment link.</p></li>
-          <li><h3>Turn up and ride</h3><p>Arrive 20 minutes early for the briefing. Bring the clothes listed on the session page.</p></li>
+          <li><h3>Send a request</h3><p>Pick a session and a preferred date. You pay nothing yet.</p></li>
+          <li><h3>We confirm by email</h3><p>Within 2 working days: date, meeting point, price and a payment link.</p></li>
+          <li><h3>Turn up and go</h3><p>Arrive 20 minutes early for the safety briefing and kit fitting.</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="safety-title">
+    <section id="safety" class="section" aria-labelledby="safety-title">
       <div class="wrap split">
         <img src="../Assets/Image/gear.jpg" alt="Riders in motocross helmets and goggles waiting at the start" loading="lazy" width="1600" height="1067">
         <div>
-          <span class="eyebrow">Safety</span>
+          <p class="eyebrow">Safety</p>
           <h2 id="safety-title">Every session starts with a briefing</h2>
-          <p>Before you go on the water, the rock or the track, your instructor checks your gear and walks you through what to do if something goes wrong. If the weather or the conditions are not safe, we do not run the session.</p>
-          <p>Please read the safety guidance before you book. It covers gear, weather, health and when to stop.</p>
-          <a class="btn btn--ghost" href="../Tips/tips.html">Read the safety guidance</a>
+          <p>Your instructor checks your gear and walks you through what to do if something goes wrong. If the weather or the conditions are not safe, we do not run the session.</p>
+          <ul class="checklist">
+            <li>Helmets and buoyancy aids on for the whole session</li>
+            <li>Sessions stop if there is lightning nearby</li>
+            <li>You can stop at any time, no questions asked</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--ghost" href="../Tips/tips.html">Read the safety guidance</a>
+          </div>
         </div>
       </div>
-    </section>`,
+    </section>
+${ctaBand()}`,
   });
+}
+
+function ctaBand() {
+  return `
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div>
+          <h2 id="cta-title">Not sure where to start?</h2>
+          <p>Tell us your experience and what you want to try. We reply within 2 working days with a suggestion.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--white" href="../Contact/contact.html">Contact us</a>
+          <a class="btn btn--light" href="tel:${BIZ.phoneHref}">Call ${esc(BIZ.phone)}</a>
+        </div>
+      </div>
+    </section>`;
 }
 
 function categoryPage(key) {
@@ -566,119 +612,124 @@ function categoryPage(key) {
   const others = Object.entries(CATEGORIES)
     .filter(([k]) => k !== key)
     .map(([k, c]) => `<a class="btn btn--ghost" href="${catHref(k)}">${c.name}</a>`)
-    .join("\n          ");
+    .join("\n            ");
   page({
     file: `Detail/${cat.file}`,
     title: `${cat.name} | Firehawk`,
     description: `${cat.name} sessions with Firehawk: ${sports.map((s) => s.name.toLowerCase()).join(", ")}. ${cat.intro}`,
     current: key,
-    body: `
-    <section class="page-head">
-      <div class="wrap">
-        ${breadcrumb([["Home", "../Home/home.html"], [cat.name]])}
-        <h1>${cat.name}</h1>
-        <p class="lead">${cat.intro}</p>
-      </div>
-    </section>
+    body: `${banner({ crumbs: [["Home", "../Home/home.html"], [cat.name]], title: cat.name, lead: cat.intro, image: cat.image, alt: cat.alt })}
 
     <section class="section" aria-labelledby="list-title">
       <div class="wrap">
-        <h2 id="list-title">${sports.length === 1 ? "Session" : "Sessions"}</h2>
+        <h2 id="list-title">${sports.length === 1 ? "The session" : "The sessions"}</h2>
         ${sportCards(sports)}
       </div>
     </section>
 
     <section class="section section--sand" aria-labelledby="more-title">
-      <div class="wrap split">
-        <img src="../Assets/Image/${cat.image}" alt="${esc(cat.alt)}" loading="lazy" width="1600" height="2400">
-        <div>
-          <h2 id="more-title">Looking for something else?</h2>
-          <p>We also run sessions in these categories.</p>
-          <div class="btn-row">
-          ${others}
-          </div>
+      <div class="wrap">
+        <h2 id="more-title">Looking for something else?</h2>
+        <div class="btn-row">
+            ${others}
+            <a class="btn btn--ghost" href="../Home/home.html#sports">All sessions</a>
         </div>
       </div>
-    </section>`,
+    </section>
+${ctaBand()}`,
   });
 }
 
 function sportPage(s) {
   const cat = CATEGORIES[s.category];
   const detailRows = Object.entries(s.details)
+    .filter(([k]) => k !== "Price")
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
     .join("\n            ");
+  const [amount] = s.details.Price.split(" per ");
+  const group = s.details["Group size"] || s.details["Maximum weight"];
+  const chips = [["Duration", s.details.Duration], ["Age", s.details["Minimum age"].replace(" years", "+")], [s.details["Group size"] ? "Group" : "Max weight", group], ["", s.details.Price, true]];
   const others = SPORTS.filter((o) => o.id !== s.id && o.category === s.category);
+  const related = others.length ? others : SPORTS.filter((o) => o.id !== s.id).slice(0, 2);
   page({
     file: `Sport/${s.file}`,
     title: `${s.name} session | Firehawk`,
     description: `${s.summary} ${s.details.Price}. Minimum age ${s.details["Minimum age"]}.`,
     current: s.id,
-    body: `
-    <section class="page-head">
-      <div class="wrap">
-        ${breadcrumb([["Home", "../Home/home.html"], [cat.name, catHref(s.category)], [s.name]])}
-        <h1>${s.name}</h1>
-        <p class="lead">${s.summary}</p>
-      </div>
-    </section>
+    body: `${banner({ crumbs: [["Home", "../Home/home.html"], [cat.name, catHref(s.category)], [s.name]], title: s.name, lead: s.summary, image: s.card, alt: s.cardAlt, chips })}
 
     <section class="section">
       <div class="wrap sport-layout">
         <div>
-          <figure>
-            <img src="../Assets/Image/${s.figure}" alt="${esc(s.figureAlt)}" width="1600" height="900">
-          </figure>
+          <img class="sport-figure" src="../Assets/Image/${s.figure}" alt="${esc(s.figureAlt)}" width="1600" height="900">
           <h2>About the session</h2>
           ${s.overview.map((p) => `<p>${p}</p>`).join("\n          ")}
 
           <h2>What you will do</h2>
-          <ol>
+          <ol class="step-cards">
             ${s.steps.map((x) => `<li>${x}</li>`).join("\n            ")}
           </ol>
 
-          <h2>What is included</h2>
-          <ul>
-            ${s.includes.map((x) => `<li>${x}</li>`).join("\n            ")}
-          </ul>
-
-          <h2>Before you book</h2>
-          <ul>
-            ${s.requirements.map((x) => `<li>${x}</li>`).join("\n            ")}
-          </ul>
-          <p>Read the <a href="../Tips/tips.html">safety guidance</a> and the <a href="../Legal/refund.html">Refund Policy</a> before you book.</p>
+          <div class="two-col">
+            <div>
+              <h2>Included</h2>
+              <ul class="checklist">
+                ${s.includes.map((x) => `<li>${x}</li>`).join("\n                ")}
+              </ul>
+            </div>
+            <div>
+              <h2>Before you book</h2>
+              <ul class="checklist checklist--alert">
+                ${s.requirements.map((x) => `<li>${x}</li>`).join("\n                ")}
+              </ul>
+            </div>
+          </div>
 
           <div class="video-block">
             <h2>Video</h2>
-            <video controls preload="none" poster="../Assets/Image/${s.figure}" width="1600" height="900" aria-describedby="${s.id}-video-desc">
+            <video controls preload="none" poster="../Assets/Image/${s.card}" width="1600" height="900" aria-describedby="${s.id}-video-desc">
               <source src="../Assets/Image/${s.video}" type="video/mp4">
               Your browser cannot play this video.
             </video>
-            <p class="small" id="${s.id}-video-desc">Short clip of ${s.name.toLowerCase()}, no sound. The video does not play until you press play.</p>
+            <p class="small" id="${s.id}-video-desc">Short clip of ${s.name.toLowerCase()}, no sound. It only loads when you press play.</p>
           </div>
         </div>
 
         <aside class="details-box" aria-labelledby="details-title">
           <h2 id="details-title">Session details</h2>
+          <p class="price-big">${amount} <span>per person</span></p>
           <dl>
             ${detailRows}
           </dl>
-          <button class="btn" type="button" data-book="${s.id}">Request a booking</button>
+          <button class="btn btn--block" type="button" data-book="${s.id}">Request a booking</button>
           <p class="small">No payment now. We confirm the date by email first.</p>
+          <div class="btn-pair">
+            <a class="btn btn--ghost btn--small" href="../Tips/tips.html">Safety guide</a>
+            <a class="btn btn--ghost btn--small" href="../Legal/refund.html">Refund policy</a>
+          </div>
         </aside>
       </div>
     </section>
-${
-  others.length
-    ? `
+
     <section class="section section--sand" aria-labelledby="others-title">
       <div class="wrap">
-        <h2 id="others-title">Other ${cat.name.toLowerCase()}</h2>
-        ${sportCards(others)}
+        <h2 id="others-title">${others.length ? `Other ${cat.name.toLowerCase()}` : "You might also like"}</h2>
+        <ul class="related">
+          ${related
+            .map(
+              (o) => `<li>
+            <img src="../Assets/Image/${o.card}" alt="${esc(o.cardAlt)}" loading="lazy" width="1600" height="1067">
+            <div>
+              <h3>${o.name}</h3>
+              <p>${o.details.Duration}. <strong>${o.details.Price.replace(" per person", "")}</strong></p>
+              <a class="btn btn--small" href="${sportHref(o)}">View ${o.name.toLowerCase()}</a>
+            </div>
+          </li>`,
+            )
+            .join("\n          ")}
+        </ul>
       </div>
-    </section>`
-    : ""
-}
+    </section>
 ${bookingDialog(s.id)}`,
   });
 }
@@ -690,7 +741,7 @@ function tipsPage() {
     description: "How to prepare for an extreme sports session: gear, weather, health, hydration and when to stop.",
     current: "tips",
     body: `
-    <section class="page-head">
+    <section class="banner banner--plain">
       <div class="wrap">
         ${breadcrumb([["Home", "../Home/home.html"], ["Safety guidance"]])}
         <h1>Safety guidance</h1>
@@ -705,7 +756,7 @@ function tipsPage() {
           <div>
             <h2>Wear the gear, and wear it properly</h2>
             <p>We provide all safety gear for your session and check the fit before you start. Keep it on and fastened until your instructor says the session is over.</p>
-            <ul>
+            <ul class="checklist">
               <li>Water sessions: buoyancy aid or life jacket, done up at all times.</li>
               <li>Climbing, skating and motocross: helmet with the strap fastened under your chin.</li>
               <li>Tell us if anything feels loose or rubs. We have spare sizes.</li>
@@ -718,7 +769,7 @@ function tipsPage() {
           <div>
             <h2>Weather decides the day</h2>
             <p>Wind, rain, lightning, swell and river levels all change how safe a session is. Instructors check the forecast the day before and the conditions again on site.</p>
-            <ul>
+            <ul class="checklist">
               <li>We stop all outdoor sessions if there is lightning nearby.</li>
               <li>If we cancel for weather, you choose a new date or a full refund.</li>
               <li>If you are not comfortable with the conditions, tell your instructor. You can stop at any time.</li>
@@ -731,7 +782,7 @@ function tipsPage() {
           <div>
             <h2>Health, water and knowing when to stop</h2>
             <p>Malaysian heat and humidity add up quickly when you are working hard. Drink before you arrive and bring at least 1 litre of water.</p>
-            <ul>
+            <ul class="checklist">
               <li>Tell us before the session about heart conditions, asthma, epilepsy, recent injuries, surgery or pregnancy.</li>
               <li>Do not take part after drinking alcohol. We will not let you start.</li>
               <li>Stop and tell your instructor if you feel dizzy, sick, confused or very tired.</li>
@@ -757,7 +808,7 @@ function aboutPage() {
     description: "Who runs Firehawk, how the sessions started and who you will meet on the day.",
     current: "about",
     body: `
-    <section class="page-head">
+    <section class="banner banner--plain">
       <div class="wrap">
         ${breadcrumb([["Home", "../Home/home.html"], ["About us"]])}
         <h1>About Firehawk</h1>
@@ -767,12 +818,12 @@ function aboutPage() {
 
     <section class="section">
       <div class="wrap split">
-        <div class="prose">
+        <div>
           <h2>How it started</h2>
           <p>Firehawk began as a group of friends who went kayaking together on Malaysian rivers. Other people kept asking to join, so the group started running guided trips with proper boats, buoyancy aids and a safety plan.</p>
           <p>Rock climbing, surfing and motocross came next, each run by someone who already practised the sport. Tandem skydiving is booked through a licensed drop zone, because jumps need an aircraft and qualified tandem instructors.</p>
           <h2>How we run sessions</h2>
-          <ul>
+          <ul class="checklist">
             <li>Small groups, so the instructor can watch everyone.</li>
             <li>A safety briefing at the start of every session.</li>
             <li>We cancel when conditions are unsafe, and you do not lose money when we do.</li>
@@ -821,7 +872,7 @@ function contactPage() {
     description: `Contact Firehawk by email, phone or the contact form. Office hours: ${BIZ.hours[0]}.`,
     current: "contact",
     body: `
-    <section class="page-head">
+    <section class="banner banner--plain">
       <div class="wrap">
         ${breadcrumb([["Home", "../Home/home.html"], ["Contact"]])}
         <h1>Contact us</h1>
@@ -831,7 +882,7 @@ function contactPage() {
 
     <section class="section">
       <div class="wrap contact-grid">
-        <div>
+        <div class="contact-card">
           <h2>Business details</h2>
           <dl class="business-details">
             <div><dt>Company</dt><dd>${esc(BIZ.legalName)}<br>Company no. ${esc(BIZ.regNo)}</dd></div>
@@ -840,10 +891,14 @@ function contactPage() {
             <div><dt>Email</dt><dd><a href="mailto:${BIZ.email}">${esc(BIZ.email)}</a></dd></div>
             <div><dt>Office hours</dt><dd>${BIZ.hours.map(esc).join("<br>")}</dd></div>
           </dl>
+          <div class="btn-row">
+            <a class="btn" href="mailto:${BIZ.email}">Email us</a>
+            <a class="btn btn--light" href="tel:${BIZ.phoneHref}">Call us</a>
+          </div>
           <p class="small">Sessions take place at outdoor sites, not at the office. Your meeting point is in your confirmation email.</p>
         </div>
 
-        <div>
+        <div class="form-card">
           <h2>Send a message</h2>
           <form class="form" data-demo-form data-success="Demo only: your message was not sent and nothing was saved. On a live site we would reply by email within 2 working days.">
             <p class="required-note">All fields are required.</p>
@@ -901,7 +956,7 @@ function legalPage({ file, title, description, intro, sections }) {
     description,
     current: file,
     body: `
-    <section class="page-head">
+    <section class="banner banner--plain">
       <div class="wrap">
         ${breadcrumb([["Home", "../Home/home.html"], [title]])}
         <h1>${title}</h1>
@@ -988,7 +1043,7 @@ function legalPages() {
       ["Who is responsible for your data", `<p>${CONTACT_LINE} For privacy requests, email <a href="mailto:${BIZ.privacyEmail}">${BIZ.privacyEmail}</a>.</p>`],
       [
         "What we collect and why",
-        `<div class="table-wrap"><table>
+        `<div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table>
             <thead><tr><th scope="col">Data</th><th scope="col">When</th><th scope="col">Why</th></tr></thead>
             <tbody>
               <tr><td>Name and email</td><td>Booking request or contact form</td><td>To confirm your booking or reply to you</td></tr>
@@ -1041,7 +1096,7 @@ function legalPages() {
     sections: [
       [
         "If you cancel",
-        `<div class="table-wrap"><table>
+        `<div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table>
             <thead><tr><th scope="col">When you cancel</th><th scope="col">What you get back</th></tr></thead>
             <tbody>
               <tr><td>72 hours or more before the session</td><td>Full refund, or a free move to another date</td></tr>
@@ -1076,7 +1131,7 @@ function legalPages() {
     sections: [
       [
         "What this site stores",
-        `<div class="table-wrap"><table>
+        `<div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table>
             <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Purpose</th><th scope="col">How long</th></tr></thead>
             <tbody>
               <tr><td>firehawk-cookie-choice</td><td>Local storage, essential</td><td>Remembers your answer to the cookie banner so it does not appear on every page</td><td>Until you clear your browser data</td></tr>

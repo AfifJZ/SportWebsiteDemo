@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Air sports | Firehawk</title>
   <meta name="description" content="Air sports sessions with Firehawk: tandem skydiving. Tandem skydiving with a licensed drop zone. You do not need any experience: you jump attached to a qualified tandem instructor.">
-  <meta name="theme-color" content="#f6f3ec">
+  <meta name="theme-color" content="#121a17">
+  <link rel="preload" href="../Assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../Assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../Assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../Assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../Assets/apple-touch-icon.png">
@@ -16,8 +18,8 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
-      <button class="btn btn--ghost btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
+      <button class="btn btn--light btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li class="has-menu">
@@ -45,27 +47,33 @@
   </header>
   <main id="main">
 
-    <section class="page-head">
+    <section class="banner">
+      <img src="../Assets/Image/4.jpg" alt="Paraglider flying above a beach and turquoise sea" width="1600" height="1067">
       <div class="wrap">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="../Home/home.html">Home</a></li><li aria-current="page">Air sports</li></ol></nav>
         <h1>Air sports</h1>
         <p class="lead">Tandem skydiving with a licensed drop zone. You do not need any experience: you jump attached to a qualified tandem instructor.</p>
+        
       </div>
     </section>
 
     <section class="section" aria-labelledby="list-title">
       <div class="wrap">
-        <h2 id="list-title">Session</h2>
+        <h2 id="list-title">The session</h2>
         <ul class="cards">
-          <li class="card">
-            <img src="../Assets/Image/5.jpg" alt="Tandem skydivers in free fall above farmland, smiling at the camera" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="air">
+            <div class="card-media">
+              <img src="../Assets/Image/5.jpg" alt="Tandem skydivers in free fall above farmland, smiling at the camera" loading="lazy" width="1600" height="1067">
+              <span class="tag">Air</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/skydiving.html">Tandem skydiving</a></h3>
+              <h3>Tandem skydiving</h3>
               <p>A tandem jump from around 10,000 feet with a licensed drop zone. Plan for a full day on site.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>Full day on site</dd>
-                <dt>Price</dt><dd>RM 1,500</dd>
+                <div><dt>Duration</dt><dd>Full day on site</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 1,500</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/skydiving.html">View session<span class="visually-hidden">: Tandem skydiving</span></a>
             </div>
           </li>
         </ul>
@@ -73,15 +81,25 @@
     </section>
 
     <section class="section section--sand" aria-labelledby="more-title">
-      <div class="wrap split">
-        <img src="../Assets/Image/4.jpg" alt="Paraglider flying above a beach and turquoise sea" loading="lazy" width="1600" height="2400">
+      <div class="wrap">
+        <h2 id="more-title">Looking for something else?</h2>
+        <div class="btn-row">
+            <a class="btn btn--ghost" href="../Detail/WaterBased.html">Water sports</a>
+            <a class="btn btn--ghost" href="../Detail/LandBased.html">Land sports</a>
+            <a class="btn btn--ghost" href="../Home/home.html#sports">All sessions</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap">
         <div>
-          <h2 id="more-title">Looking for something else?</h2>
-          <p>We also run sessions in these categories.</p>
-          <div class="btn-row">
-          <a class="btn btn--ghost" href="../Detail/WaterBased.html">Water sports</a>
-          <a class="btn btn--ghost" href="../Detail/LandBased.html">Land sports</a>
-          </div>
+          <h2 id="cta-title">Not sure where to start?</h2>
+          <p>Tell us your experience and what you want to try. We reply within 2 working days with a suggestion.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--white" href="../Contact/contact.html">Contact us</a>
+          <a class="btn btn--light" href="tel:+60300000000">Call +60 3-0000 0000</a>
         </div>
       </div>
     </section>
@@ -90,7 +108,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
+          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
           <address>
             Firehawk Adventures Sdn. Bhd.<br>
             Company no. 202401012345 (1234567-X)<br>
@@ -144,7 +162,7 @@
       <button class="btn btn--small" type="button" data-consent="essential">Use essential only</button>
       <button class="btn btn--small" type="button" data-consent="all">Accept optional cookies</button>
     </div>
-    <p class="small" style="margin:0.75rem 0 0"><a href="../Legal/cookies.html">Read the Cookie Policy</a></p>
+    <a class="btn btn--ghost btn--small btn--block" href="../Legal/cookies.html" style="margin-top:0.75rem">Read the Cookie Policy</a>
   </section>
 </body>
 </html>

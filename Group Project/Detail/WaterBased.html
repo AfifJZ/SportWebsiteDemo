@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Water sports | Firehawk</title>
   <meta name="description" content="Water sports sessions with Firehawk: surfing, kayaking, snorkelling. Sessions on the sea and on rivers. You need to be able to swim for every water session, and you wear a buoyancy aid or wetsuit the whole time.">
-  <meta name="theme-color" content="#f6f3ec">
+  <meta name="theme-color" content="#121a17">
+  <link rel="preload" href="../Assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../Assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../Assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../Assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../Assets/apple-touch-icon.png">
@@ -16,8 +18,8 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
-      <button class="btn btn--ghost btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
+      <button class="btn btn--light btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li class="has-menu">
@@ -45,49 +47,63 @@
   </header>
   <main id="main">
 
-    <section class="page-head">
+    <section class="banner">
+      <img src="../Assets/Image/6.jpg" alt="Surfer paddling out between dark green waves" width="1600" height="1067">
       <div class="wrap">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="../Home/home.html">Home</a></li><li aria-current="page">Water sports</li></ol></nav>
         <h1>Water sports</h1>
         <p class="lead">Sessions on the sea and on rivers. You need to be able to swim for every water session, and you wear a buoyancy aid or wetsuit the whole time.</p>
+        
       </div>
     </section>
 
     <section class="section" aria-labelledby="list-title">
       <div class="wrap">
-        <h2 id="list-title">Sessions</h2>
+        <h2 id="list-title">The sessions</h2>
         <ul class="cards">
-          <li class="card">
-            <img src="../Assets/Image/2.jpg" alt="Surfer riding along the face of a breaking wave" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="water">
+            <div class="card-media">
+              <img src="../Assets/Image/2.jpg" alt="Surfer riding along the face of a breaking wave" loading="lazy" width="1600" height="1067">
+              <span class="tag">Water</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/surfing.html">Surfing</a></h3>
+              <h3>Surfing</h3>
               <p>A two hour lesson on small, slow waves. Most people stand up at least once in their first lesson.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>2 hours</dd>
-                <dt>Price</dt><dd>RM 150</dd>
+                <div><dt>Duration</dt><dd>2 hours</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 150</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/surfing.html">View session<span class="visually-hidden">: Surfing</span></a>
             </div>
           </li>
-          <li class="card">
-            <img src="../Assets/Image/13.jpg" alt="Kayaker in a helmet paddling through white water" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="water">
+            <div class="card-media">
+              <img src="../Assets/Image/13.jpg" alt="Kayaker in a helmet paddling through white water" loading="lazy" width="1600" height="1067">
+              <span class="tag">Water</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/kayaking.html">Kayaking</a></h3>
+              <h3>Kayaking</h3>
               <p>A half day river trip in stable sit-on-top kayaks, with one grade 2 rapid for those who want it.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>4 hours</dd>
-                <dt>Price</dt><dd>RM 120</dd>
+                <div><dt>Duration</dt><dd>4 hours</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 120</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/kayaking.html">View session<span class="visually-hidden">: Kayaking</span></a>
             </div>
           </li>
-          <li class="card">
-            <img src="../Assets/Image/14.jpg" alt="Diver in a wetsuit and mask floating at the water surface" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="water">
+            <div class="card-media">
+              <img src="../Assets/Image/14.jpg" alt="Diver in a wetsuit and mask floating at the water surface" loading="lazy" width="1600" height="1067">
+              <span class="tag">Water</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/snorkelling.html">Snorkelling</a></h3>
+              <h3>Snorkelling</h3>
               <p>A three hour boat trip to two shallow reef sites. Good for families and first timers.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>3 hours</dd>
-                <dt>Price</dt><dd>RM 90</dd>
+                <div><dt>Duration</dt><dd>3 hours</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 90</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/snorkelling.html">View session<span class="visually-hidden">: Snorkelling</span></a>
             </div>
           </li>
         </ul>
@@ -95,15 +111,25 @@
     </section>
 
     <section class="section section--sand" aria-labelledby="more-title">
-      <div class="wrap split">
-        <img src="../Assets/Image/6.jpg" alt="Surfer paddling out between dark green waves" loading="lazy" width="1600" height="2400">
+      <div class="wrap">
+        <h2 id="more-title">Looking for something else?</h2>
+        <div class="btn-row">
+            <a class="btn btn--ghost" href="../Detail/LandBased.html">Land sports</a>
+            <a class="btn btn--ghost" href="../Detail/AirBased.html">Air sports</a>
+            <a class="btn btn--ghost" href="../Home/home.html#sports">All sessions</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap">
         <div>
-          <h2 id="more-title">Looking for something else?</h2>
-          <p>We also run sessions in these categories.</p>
-          <div class="btn-row">
-          <a class="btn btn--ghost" href="../Detail/LandBased.html">Land sports</a>
-          <a class="btn btn--ghost" href="../Detail/AirBased.html">Air sports</a>
-          </div>
+          <h2 id="cta-title">Not sure where to start?</h2>
+          <p>Tell us your experience and what you want to try. We reply within 2 working days with a suggestion.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--white" href="../Contact/contact.html">Contact us</a>
+          <a class="btn btn--light" href="tel:+60300000000">Call +60 3-0000 0000</a>
         </div>
       </div>
     </section>
@@ -112,7 +138,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
+          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
           <address>
             Firehawk Adventures Sdn. Bhd.<br>
             Company no. 202401012345 (1234567-X)<br>
@@ -166,7 +192,7 @@
       <button class="btn btn--small" type="button" data-consent="essential">Use essential only</button>
       <button class="btn btn--small" type="button" data-consent="all">Accept optional cookies</button>
     </div>
-    <p class="small" style="margin:0.75rem 0 0"><a href="../Legal/cookies.html">Read the Cookie Policy</a></p>
+    <a class="btn btn--ghost btn--small btn--block" href="../Legal/cookies.html" style="margin-top:0.75rem">Read the Cookie Policy</a>
   </section>
 </body>
 </html>

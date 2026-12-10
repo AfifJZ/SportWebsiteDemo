@@ -2,6 +2,13 @@
 
 Firehawk: a static demo website for a guided extreme sports business in Malaysia. Student project. No backend: the booking and contact forms validate in the browser and send nothing.
 
+## Design
+
+- Figma file (design system, desktop, mobile and tablet screens): https://www.figma.com/design/DMt65SsbpFodh8oPVdijHU
+- Fonts: Barlow and Barlow Condensed, self-hosted in `Group Project/Assets/fonts/` (SIL Open Font License, see `OFL.txt`).
+- Colours: ink `#121a17`, paper `#f5f2eb`, fire `#c8361a`, fire on dark `#ff7a45`. Text colours pass WCAG AA.
+- Layout works at phone (375 px), tablet (768 px) and desktop (1440 px) widths.
+
 ## Run it
 
 Open `index.html` (or `Group Project/Home/home.html`) in a browser. No build step is needed to view the site.

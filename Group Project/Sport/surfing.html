@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Surfing session | Firehawk</title>
   <meta name="description" content="A two hour lesson on small, slow waves. Most people stand up at least once in their first lesson. RM 150 per person. Minimum age 12 years.">
-  <meta name="theme-color" content="#f6f3ec">
+  <meta name="theme-color" content="#121a17">
+  <link rel="preload" href="../Assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../Assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../Assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../Assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../Assets/apple-touch-icon.png">
@@ -16,8 +18,8 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
-      <button class="btn btn--ghost btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
+      <button class="btn btn--light btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li class="has-menu">
@@ -45,66 +47,74 @@
   </header>
   <main id="main">
 
-    <section class="page-head">
+    <section class="banner">
+      <img src="../Assets/Image/2.jpg" alt="Surfer riding along the face of a breaking wave" width="1600" height="1067">
       <div class="wrap">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="../Home/home.html">Home</a></li><li><a href="../Detail/WaterBased.html">Water sports</a></li><li aria-current="page">Surfing</li></ol></nav>
         <h1>Surfing</h1>
         <p class="lead">A two hour lesson on small, slow waves. Most people stand up at least once in their first lesson.</p>
+        <ul class="chips"><li><span>Duration</span> 2 hours</li><li><span>Age</span> 12+</li><li><span>Group</span> Up to 6 per coach</li><li class="chip--hot">RM 150 per person</li></ul>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap sport-layout">
         <div>
-          <figure>
-            <img src="../Assets/Image/12.jpg" alt="Surfer carving a turn on a wave and throwing spray" width="1600" height="900">
-          </figure>
+          <img class="sport-figure" src="../Assets/Image/12.jpg" alt="Surfer carving a turn on a wave and throwing spray" width="1600" height="900">
           <h2>About the session</h2>
           <p>You start on the beach with how to lie on the board, paddle and stand up. Then you go into waist deep water with your coach and catch white water waves, which are slower and more forgiving than open waves.</p>
           <p>We use long foam boards for beginners because they float well and do not hurt if they hit you. Coaches choose the beach on the day based on swell, wind and tide, so the meeting point is confirmed the evening before.</p>
 
           <h2>What you will do</h2>
-          <ol>
+          <ol class="step-cards">
             <li>Safety briefing on rips, other surfers and how to fall off safely.</li>
             <li>Pop up practice on the sand.</li>
             <li>Catching white water waves with your coach pushing you into them.</li>
             <li>Paddling and catching waves on your own, if conditions allow.</li>
           </ol>
 
-          <h2>What is included</h2>
-          <ul>
-            <li>Foam surfboard and leash</li>
-            <li>Rash vest</li>
-            <li>Coach in the water with you</li>
-          </ul>
-
-          <h2>Before you book</h2>
-          <ul>
-            <li>You can swim 50 metres without stopping.</li>
-            <li>Bring sunscreen, a towel and water.</li>
-          </ul>
-          <p>Read the <a href="../Tips/tips.html">safety guidance</a> and the <a href="../Legal/refund.html">Refund Policy</a> before you book.</p>
+          <div class="two-col">
+            <div>
+              <h2>Included</h2>
+              <ul class="checklist">
+                <li>Foam surfboard and leash</li>
+                <li>Rash vest</li>
+                <li>Coach in the water with you</li>
+              </ul>
+            </div>
+            <div>
+              <h2>Before you book</h2>
+              <ul class="checklist checklist--alert">
+                <li>You can swim 50 metres without stopping.</li>
+                <li>Bring sunscreen, a towel and water.</li>
+              </ul>
+            </div>
+          </div>
 
           <div class="video-block">
             <h2>Video</h2>
-            <video controls preload="none" poster="../Assets/Image/12.jpg" width="1600" height="900" aria-describedby="surfing-video-desc">
+            <video controls preload="none" poster="../Assets/Image/2.jpg" width="1600" height="900" aria-describedby="surfing-video-desc">
               <source src="../Assets/Image/surf.mp4" type="video/mp4">
               Your browser cannot play this video.
             </video>
-            <p class="small" id="surfing-video-desc">Short clip of surfing, no sound. The video does not play until you press play.</p>
+            <p class="small" id="surfing-video-desc">Short clip of surfing, no sound. It only loads when you press play.</p>
           </div>
         </div>
 
         <aside class="details-box" aria-labelledby="details-title">
           <h2 id="details-title">Session details</h2>
+          <p class="price-big">RM 150 <span>per person</span></p>
           <dl>
             <div><dt>Duration</dt><dd>2 hours</dd></div>
             <div><dt>Minimum age</dt><dd>12 years</dd></div>
             <div><dt>Group size</dt><dd>Up to 6 per coach</dd></div>
-            <div><dt>Price</dt><dd>RM 150 per person</dd></div>
           </dl>
-          <button class="btn" type="button" data-book="surfing">Request a booking</button>
+          <button class="btn btn--block" type="button" data-book="surfing">Request a booking</button>
           <p class="small">No payment now. We confirm the date by email first.</p>
+          <div class="btn-pair">
+            <a class="btn btn--ghost btn--small" href="../Tips/tips.html">Safety guide</a>
+            <a class="btn btn--ghost btn--small" href="../Legal/refund.html">Refund policy</a>
+          </div>
         </aside>
       </div>
     </section>
@@ -112,27 +122,21 @@
     <section class="section section--sand" aria-labelledby="others-title">
       <div class="wrap">
         <h2 id="others-title">Other water sports</h2>
-        <ul class="cards">
-          <li class="card">
+        <ul class="related">
+          <li>
             <img src="../Assets/Image/13.jpg" alt="Kayaker in a helmet paddling through white water" loading="lazy" width="1600" height="1067">
-            <div class="card-body">
-              <h3><a href="../Sport/kayaking.html">Kayaking</a></h3>
-              <p>A half day river trip in stable sit-on-top kayaks, with one grade 2 rapid for those who want it.</p>
-              <dl class="card-meta">
-                <dt>Duration</dt><dd>4 hours</dd>
-                <dt>Price</dt><dd>RM 120</dd>
-              </dl>
+            <div>
+              <h3>Kayaking</h3>
+              <p>4 hours. <strong>RM 120</strong></p>
+              <a class="btn btn--small" href="../Sport/kayaking.html">View kayaking</a>
             </div>
           </li>
-          <li class="card">
+          <li>
             <img src="../Assets/Image/14.jpg" alt="Diver in a wetsuit and mask floating at the water surface" loading="lazy" width="1600" height="1067">
-            <div class="card-body">
-              <h3><a href="../Sport/snorkelling.html">Snorkelling</a></h3>
-              <p>A three hour boat trip to two shallow reef sites. Good for families and first timers.</p>
-              <dl class="card-meta">
-                <dt>Duration</dt><dd>3 hours</dd>
-                <dt>Price</dt><dd>RM 90</dd>
-              </dl>
+            <div>
+              <h3>Snorkelling</h3>
+              <p>3 hours. <strong>RM 90</strong></p>
+              <a class="btn btn--small" href="../Sport/snorkelling.html">View snorkelling</a>
             </div>
           </li>
         </ul>
@@ -142,7 +146,7 @@
     <dialog id="booking-dialog" class="booking" aria-labelledby="booking-title">
       <div class="dialog-head">
         <h2 id="booking-title">Request a booking</h2>
-        <button class="btn btn--ghost btn--small" type="button" data-close>Close</button>
+        <button class="btn btn--light btn--small" type="button" data-close>Close</button>
       </div>
       <div class="dialog-body">
         <p class="small">This is a demo form. Nothing you type is sent or saved.</p>
@@ -209,7 +213,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
+          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
           <address>
             Firehawk Adventures Sdn. Bhd.<br>
             Company no. 202401012345 (1234567-X)<br>
@@ -263,7 +267,7 @@
       <button class="btn btn--small" type="button" data-consent="essential">Use essential only</button>
       <button class="btn btn--small" type="button" data-consent="all">Accept optional cookies</button>
     </div>
-    <p class="small" style="margin:0.75rem 0 0"><a href="../Legal/cookies.html">Read the Cookie Policy</a></p>
+    <a class="btn btn--ghost btn--small btn--block" href="../Legal/cookies.html" style="margin-top:0.75rem">Read the Cookie Policy</a>
   </section>
 </body>
 </html>

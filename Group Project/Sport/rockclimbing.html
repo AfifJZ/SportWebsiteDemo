@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rock climbing session | Firehawk</title>
   <meta name="description" content="A half day introduction on an outdoor crag, climbing on a top rope that your instructor controls. RM 130 per person. Minimum age 12 years.">
-  <meta name="theme-color" content="#f6f3ec">
+  <meta name="theme-color" content="#121a17">
+  <link rel="preload" href="../Assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../Assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../Assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../Assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../Assets/apple-touch-icon.png">
@@ -16,8 +18,8 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
-      <button class="btn btn--ghost btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
+      <button class="btn btn--light btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li class="has-menu">
@@ -45,45 +47,49 @@
   </header>
   <main id="main">
 
-    <section class="page-head">
+    <section class="banner">
+      <img src="../Assets/Image/11.jpg" alt="Climber standing on a rocky ledge above a forested valley" width="1600" height="1067">
       <div class="wrap">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="../Home/home.html">Home</a></li><li><a href="../Detail/LandBased.html">Land sports</a></li><li aria-current="page">Rock climbing</li></ol></nav>
         <h1>Rock climbing</h1>
         <p class="lead">A half day introduction on an outdoor crag, climbing on a top rope that your instructor controls.</p>
+        <ul class="chips"><li><span>Duration</span> 4 hours</li><li><span>Age</span> 12+</li><li><span>Group</span> Up to 6</li><li class="chip--hot">RM 130 per person</li></ul>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap sport-layout">
         <div>
-          <figure>
-            <img src="../Assets/Image/11.jpg" alt="Climber standing on a rocky ledge above a forested valley" width="1600" height="900">
-          </figure>
+          <img class="sport-figure" src="../Assets/Image/11.jpg" alt="Climber standing on a rocky ledge above a forested valley" width="1600" height="900">
           <h2>About the session</h2>
           <p>On a top rope, the rope runs from your harness up to an anchor at the top of the route and back down to your instructor. If you slip, the rope holds you straight away, so you can try moves without a long fall.</p>
           <p>You will climb three to five short routes of increasing difficulty and learn the basic knots and calls. Strength helps, but footwork and balance matter more.</p>
 
           <h2>What you will do</h2>
-          <ol>
+          <ol class="step-cards">
             <li>Fitting harness, helmet and climbing shoes.</li>
             <li>Figure of eight knot and climbing calls.</li>
             <li>Climbing short routes on a top rope.</li>
             <li>Learning to be lowered and, if you want, to belay a partner under supervision.</li>
           </ol>
 
-          <h2>What is included</h2>
-          <ul>
-            <li>Harness, helmet and climbing shoes</li>
-            <li>Ropes and anchors</li>
-            <li>Instructor</li>
-          </ul>
-
-          <h2>Before you book</h2>
-          <ul>
-            <li>Wear clothes you can stretch in.</li>
-            <li>Tell us your shoe size when we confirm your booking.</li>
-          </ul>
-          <p>Read the <a href="../Tips/tips.html">safety guidance</a> and the <a href="../Legal/refund.html">Refund Policy</a> before you book.</p>
+          <div class="two-col">
+            <div>
+              <h2>Included</h2>
+              <ul class="checklist">
+                <li>Harness, helmet and climbing shoes</li>
+                <li>Ropes and anchors</li>
+                <li>Instructor</li>
+              </ul>
+            </div>
+            <div>
+              <h2>Before you book</h2>
+              <ul class="checklist checklist--alert">
+                <li>Wear clothes you can stretch in.</li>
+                <li>Tell us your shoe size when we confirm your booking.</li>
+              </ul>
+            </div>
+          </div>
 
           <div class="video-block">
             <h2>Video</h2>
@@ -91,20 +97,24 @@
               <source src="../Assets/Image/rock.mp4" type="video/mp4">
               Your browser cannot play this video.
             </video>
-            <p class="small" id="rock-climbing-video-desc">Short clip of rock climbing, no sound. The video does not play until you press play.</p>
+            <p class="small" id="rock-climbing-video-desc">Short clip of rock climbing, no sound. It only loads when you press play.</p>
           </div>
         </div>
 
         <aside class="details-box" aria-labelledby="details-title">
           <h2 id="details-title">Session details</h2>
+          <p class="price-big">RM 130 <span>per person</span></p>
           <dl>
             <div><dt>Duration</dt><dd>4 hours</dd></div>
             <div><dt>Minimum age</dt><dd>12 years</dd></div>
             <div><dt>Group size</dt><dd>Up to 6</dd></div>
-            <div><dt>Price</dt><dd>RM 130 per person</dd></div>
           </dl>
-          <button class="btn" type="button" data-book="rock-climbing">Request a booking</button>
+          <button class="btn btn--block" type="button" data-book="rock-climbing">Request a booking</button>
           <p class="small">No payment now. We confirm the date by email first.</p>
+          <div class="btn-pair">
+            <a class="btn btn--ghost btn--small" href="../Tips/tips.html">Safety guide</a>
+            <a class="btn btn--ghost btn--small" href="../Legal/refund.html">Refund policy</a>
+          </div>
         </aside>
       </div>
     </section>
@@ -112,27 +122,21 @@
     <section class="section section--sand" aria-labelledby="others-title">
       <div class="wrap">
         <h2 id="others-title">Other land sports</h2>
-        <ul class="cards">
-          <li class="card">
+        <ul class="related">
+          <li>
             <img src="../Assets/Image/1.jpg" alt="Skateboarder riding up the wall of a concrete bowl" loading="lazy" width="1600" height="1067">
-            <div class="card-body">
-              <h3><a href="../Sport/skateboard.html">Skateboarding</a></h3>
-              <p>A 90 minute skatepark session covering stance, pushing, turning and stopping.</p>
-              <dl class="card-meta">
-                <dt>Duration</dt><dd>90 minutes</dd>
-                <dt>Price</dt><dd>RM 80</dd>
-              </dl>
+            <div>
+              <h3>Skateboarding</h3>
+              <p>90 minutes. <strong>RM 80</strong></p>
+              <a class="btn btn--small" href="../Sport/skateboard.html">View skateboarding</a>
             </div>
           </li>
-          <li class="card">
+          <li>
             <img src="../Assets/Image/3.jpg" alt="Two motocross riders in the air over a dirt jump" loading="lazy" width="1600" height="1067">
-            <div class="card-body">
-              <h3><a href="../Sport/motorcross.html">Motocross</a></h3>
-              <p>A half day of off-road riding on a closed training track, on bikes sized to your height.</p>
-              <dl class="card-meta">
-                <dt>Duration</dt><dd>4 hours</dd>
-                <dt>Price</dt><dd>RM 280</dd>
-              </dl>
+            <div>
+              <h3>Motocross</h3>
+              <p>4 hours. <strong>RM 280</strong></p>
+              <a class="btn btn--small" href="../Sport/motorcross.html">View motocross</a>
             </div>
           </li>
         </ul>
@@ -142,7 +146,7 @@
     <dialog id="booking-dialog" class="booking" aria-labelledby="booking-title">
       <div class="dialog-head">
         <h2 id="booking-title">Request a booking</h2>
-        <button class="btn btn--ghost btn--small" type="button" data-close>Close</button>
+        <button class="btn btn--light btn--small" type="button" data-close>Close</button>
       </div>
       <div class="dialog-body">
         <p class="small">This is a demo form. Nothing you type is sent or saved.</p>
@@ -209,7 +213,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
+          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
           <address>
             Firehawk Adventures Sdn. Bhd.<br>
             Company no. 202401012345 (1234567-X)<br>
@@ -263,7 +267,7 @@
       <button class="btn btn--small" type="button" data-consent="essential">Use essential only</button>
       <button class="btn btn--small" type="button" data-consent="all">Accept optional cookies</button>
     </div>
-    <p class="small" style="margin:0.75rem 0 0"><a href="../Legal/cookies.html">Read the Cookie Policy</a></p>
+    <a class="btn btn--ghost btn--small btn--block" href="../Legal/cookies.html" style="margin-top:0.75rem">Read the Cookie Policy</a>
   </section>
 </body>
 </html>

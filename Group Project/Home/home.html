@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Firehawk | Guided extreme sports sessions in Malaysia</title>
   <meta name="description" content="Book guided surfing, kayaking, snorkelling, rock climbing, skateboarding, motocross and tandem skydiving sessions in Malaysia. Gear included, beginners welcome.">
-  <meta name="theme-color" content="#f6f3ec">
+  <meta name="theme-color" content="#121a17">
+  <link rel="preload" href="../Assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../Assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../Assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../Assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../Assets/apple-touch-icon.png">
@@ -16,8 +18,8 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
-      <button class="btn btn--ghost btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
+      <button class="btn btn--light btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li class="has-menu">
@@ -46,162 +48,192 @@
   <main id="main">
 
     <section class="hero" aria-labelledby="hero-title">
+      <img src="../Assets/Image/12.jpg" alt="Surfer carving a turn on a wave and throwing spray" width="1600" height="900" fetchpriority="high">
       <div class="wrap">
-        <div>
-          <span class="eyebrow">Guided sessions in Malaysia</span>
-          <h1 id="hero-title">Surfing, climbing, motocross and skydiving lessons in Malaysia</h1>
-          <p class="lead">Seven guided sessions, from a 90 minute skate lesson to a full day tandem skydive. Small groups, all safety gear included, no experience needed.</p>
-          <div class="btn-row">
-            <a class="btn" href="#sports">See sessions and prices</a>
-            <a class="btn btn--ghost" href="../Tips/tips.html">Read the safety guidance</a>
-          </div>
+        <p class="eyebrow">Guided sessions in Malaysia</p>
+        <h1 id="hero-title">Learn to surf, climb, ride <span>and skydive</span></h1>
+        <p class="lead">Seven sessions, from a 90 minute skate lesson to a full day tandem skydive. Small groups, all safety gear included, no experience needed.</p>
+        <div class="btn-row">
+          <a class="btn" href="#sports">See sessions and prices</a>
+          <a class="btn btn--light" href="#safety">How we keep you safe</a>
         </div>
-        <img src="../Assets/Image/12.jpg" alt="Surfer carving a turn on a wave and throwing spray" width="1600" height="900">
       </div>
     </section>
 
-    <section class="section section--sand" aria-labelledby="facts-title">
-      <div class="wrap">
-        <h2 id="facts-title" class="visually-hidden">What every session includes</h2>
-        <ul class="facts">
-          <li><strong>Gear is in the price</strong>Helmets, buoyancy aids, boards, bikes and harnesses. You bring clothes and water.</li>
-          <li><strong>Small groups</strong>Between 4 and 8 people per instructor, depending on the sport. Skydives are one to one.</li>
-          <li><strong>Weather changes are free</strong>If we cancel for weather, you choose a new date or a full refund. <a href="../Legal/refund.html">Refund Policy</a></li>
-        </ul>
-      </div>
+    <section class="facts-band" aria-labelledby="facts-title">
+      <h2 id="facts-title" class="visually-hidden">What every session includes</h2>
+      <ul class="wrap facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><h3>Gear is in the price</h3><p>Helmets, buoyancy aids, boards, bikes and harnesses.</p></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.3c3.2-.4 6 1.7 6 5"/></svg><div><h3>Small groups</h3><p>4 to 8 people per instructor. Skydives are one to one.</p></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17 18z"/><path d="m13 12-2 3.5h3L12 19"/></svg><div><h3>Free weather changes</h3><p>If we cancel for weather, pick a new date or a full refund.</p></div></li>
+      </ul>
     </section>
 
     <section id="sports" class="section" aria-labelledby="sports-title">
       <div class="wrap">
-        <span class="eyebrow">Sessions</span>
-        <h2 id="sports-title">Choose a session</h2>
-        <p class="lead narrow">Prices are per person. Open a session to see what happens on the day, what to bring and the age limits, then send a booking request.</p>
-        
-        <div class="category">
-          <div class="category-head">
-            <h3>Water sports</h3>
-            <a href="../Detail/WaterBased.html">About water sports</a>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Sessions</p>
+            <h2 id="sports-title">Pick your session</h2>
           </div>
-          <ul class="cards">
-          <li class="card">
-            <img src="../Assets/Image/2.jpg" alt="Surfer riding along the face of a breaking wave" loading="lazy" width="1600" height="1067">
+          <div class="filters" role="group" aria-label="Filter sessions by type">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="water" aria-pressed="false">Water</button>
+          <button class="filter" type="button" data-filter="land" aria-pressed="false">Land</button>
+          <button class="filter" type="button" data-filter="air" aria-pressed="false">Air</button>
+          </div>
+        </div>
+        <ul class="cards">
+          <li class="card" data-category="water">
+            <div class="card-media">
+              <img src="../Assets/Image/2.jpg" alt="Surfer riding along the face of a breaking wave" loading="lazy" width="1600" height="1067">
+              <span class="tag">Water</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/surfing.html">Surfing</a></h3>
+              <h3>Surfing</h3>
               <p>A two hour lesson on small, slow waves. Most people stand up at least once in their first lesson.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>2 hours</dd>
-                <dt>Price</dt><dd>RM 150</dd>
+                <div><dt>Duration</dt><dd>2 hours</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 150</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/surfing.html">View session<span class="visually-hidden">: Surfing</span></a>
             </div>
           </li>
-          <li class="card">
-            <img src="../Assets/Image/13.jpg" alt="Kayaker in a helmet paddling through white water" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="water">
+            <div class="card-media">
+              <img src="../Assets/Image/13.jpg" alt="Kayaker in a helmet paddling through white water" loading="lazy" width="1600" height="1067">
+              <span class="tag">Water</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/kayaking.html">Kayaking</a></h3>
+              <h3>Kayaking</h3>
               <p>A half day river trip in stable sit-on-top kayaks, with one grade 2 rapid for those who want it.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>4 hours</dd>
-                <dt>Price</dt><dd>RM 120</dd>
+                <div><dt>Duration</dt><dd>4 hours</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 120</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/kayaking.html">View session<span class="visually-hidden">: Kayaking</span></a>
             </div>
           </li>
-          <li class="card">
-            <img src="../Assets/Image/14.jpg" alt="Diver in a wetsuit and mask floating at the water surface" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="water">
+            <div class="card-media">
+              <img src="../Assets/Image/14.jpg" alt="Diver in a wetsuit and mask floating at the water surface" loading="lazy" width="1600" height="1067">
+              <span class="tag">Water</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/snorkelling.html">Snorkelling</a></h3>
+              <h3>Snorkelling</h3>
               <p>A three hour boat trip to two shallow reef sites. Good for families and first timers.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>3 hours</dd>
-                <dt>Price</dt><dd>RM 90</dd>
+                <div><dt>Duration</dt><dd>3 hours</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 90</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/snorkelling.html">View session<span class="visually-hidden">: Snorkelling</span></a>
             </div>
           </li>
-        </ul>
-        </div>
-        <div class="category">
-          <div class="category-head">
-            <h3>Land sports</h3>
-            <a href="../Detail/LandBased.html">About land sports</a>
-          </div>
-          <ul class="cards">
-          <li class="card">
-            <img src="../Assets/Image/11.jpg" alt="Climber standing on a rocky ledge above a forested valley" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="land">
+            <div class="card-media">
+              <img src="../Assets/Image/11.jpg" alt="Climber standing on a rocky ledge above a forested valley" loading="lazy" width="1600" height="1067">
+              <span class="tag">Land</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/rockclimbing.html">Rock climbing</a></h3>
+              <h3>Rock climbing</h3>
               <p>A half day introduction on an outdoor crag, climbing on a top rope that your instructor controls.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>4 hours</dd>
-                <dt>Price</dt><dd>RM 130</dd>
+                <div><dt>Duration</dt><dd>4 hours</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 130</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/rockclimbing.html">View session<span class="visually-hidden">: Rock climbing</span></a>
             </div>
           </li>
-          <li class="card">
-            <img src="../Assets/Image/1.jpg" alt="Skateboarder riding up the wall of a concrete bowl" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="land">
+            <div class="card-media">
+              <img src="../Assets/Image/1.jpg" alt="Skateboarder riding up the wall of a concrete bowl" loading="lazy" width="1600" height="1067">
+              <span class="tag">Land</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/skateboard.html">Skateboarding</a></h3>
+              <h3>Skateboarding</h3>
               <p>A 90 minute skatepark session covering stance, pushing, turning and stopping.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>90 minutes</dd>
-                <dt>Price</dt><dd>RM 80</dd>
+                <div><dt>Duration</dt><dd>90 minutes</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 80</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/skateboard.html">View session<span class="visually-hidden">: Skateboarding</span></a>
             </div>
           </li>
-          <li class="card">
-            <img src="../Assets/Image/3.jpg" alt="Two motocross riders in the air over a dirt jump" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="land">
+            <div class="card-media">
+              <img src="../Assets/Image/3.jpg" alt="Two motocross riders in the air over a dirt jump" loading="lazy" width="1600" height="1067">
+              <span class="tag">Land</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/motorcross.html">Motocross</a></h3>
+              <h3>Motocross</h3>
               <p>A half day of off-road riding on a closed training track, on bikes sized to your height.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>4 hours</dd>
-                <dt>Price</dt><dd>RM 280</dd>
+                <div><dt>Duration</dt><dd>4 hours</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 280</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/motorcross.html">View session<span class="visually-hidden">: Motocross</span></a>
             </div>
           </li>
-        </ul>
-        </div>
-        <div class="category">
-          <div class="category-head">
-            <h3>Air sports</h3>
-            <a href="../Detail/AirBased.html">About air sports</a>
-          </div>
-          <ul class="cards">
-          <li class="card">
-            <img src="../Assets/Image/5.jpg" alt="Tandem skydivers in free fall above farmland, smiling at the camera" loading="lazy" width="1600" height="1067">
+          <li class="card" data-category="air">
+            <div class="card-media">
+              <img src="../Assets/Image/5.jpg" alt="Tandem skydivers in free fall above farmland, smiling at the camera" loading="lazy" width="1600" height="1067">
+              <span class="tag">Air</span>
+            </div>
             <div class="card-body">
-              <h3><a href="../Sport/skydiving.html">Tandem skydiving</a></h3>
+              <h3>Tandem skydiving</h3>
               <p>A tandem jump from around 10,000 feet with a licensed drop zone. Plan for a full day on site.</p>
               <dl class="card-meta">
-                <dt>Duration</dt><dd>Full day on site</dd>
-                <dt>Price</dt><dd>RM 1,500</dd>
+                <div><dt>Duration</dt><dd>Full day on site</dd></div>
+                <div class="price"><dt>From</dt><dd>RM 1,500</dd></div>
               </dl>
+              <a class="btn btn--block" href="../Sport/skydiving.html">View session<span class="visually-hidden">: Tandem skydiving</span></a>
             </div>
           </li>
         </ul>
-        </div>
+        <p class="filter-status visually-hidden" role="status"></p>
       </div>
     </section>
 
     <section class="section section--dark" aria-labelledby="how-title">
       <div class="wrap">
-        <span class="eyebrow">Booking</span>
-        <h2 id="how-title">How booking works</h2>
+        <p class="eyebrow">Booking</p>
+        <h2 id="how-title">Three steps to the water</h2>
         <ol class="steps">
-          <li><h3>Send a request</h3><p>Pick a session and a preferred date. You do not pay anything at this point.</p></li>
-          <li><h3>We confirm</h3><p>Within 2 working days we email to confirm the date, meeting point and price, with a payment link.</p></li>
-          <li><h3>Turn up and ride</h3><p>Arrive 20 minutes early for the briefing. Bring the clothes listed on the session page.</p></li>
+          <li><h3>Send a request</h3><p>Pick a session and a preferred date. You pay nothing yet.</p></li>
+          <li><h3>We confirm by email</h3><p>Within 2 working days: date, meeting point, price and a payment link.</p></li>
+          <li><h3>Turn up and go</h3><p>Arrive 20 minutes early for the safety briefing and kit fitting.</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="safety-title">
+    <section id="safety" class="section" aria-labelledby="safety-title">
       <div class="wrap split">
         <img src="../Assets/Image/gear.jpg" alt="Riders in motocross helmets and goggles waiting at the start" loading="lazy" width="1600" height="1067">
         <div>
-          <span class="eyebrow">Safety</span>
+          <p class="eyebrow">Safety</p>
           <h2 id="safety-title">Every session starts with a briefing</h2>
-          <p>Before you go on the water, the rock or the track, your instructor checks your gear and walks you through what to do if something goes wrong. If the weather or the conditions are not safe, we do not run the session.</p>
-          <p>Please read the safety guidance before you book. It covers gear, weather, health and when to stop.</p>
-          <a class="btn btn--ghost" href="../Tips/tips.html">Read the safety guidance</a>
+          <p>Your instructor checks your gear and walks you through what to do if something goes wrong. If the weather or the conditions are not safe, we do not run the session.</p>
+          <ul class="checklist">
+            <li>Helmets and buoyancy aids on for the whole session</li>
+            <li>Sessions stop if there is lightning nearby</li>
+            <li>You can stop at any time, no questions asked</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--ghost" href="../Tips/tips.html">Read the safety guidance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div>
+          <h2 id="cta-title">Not sure where to start?</h2>
+          <p>Tell us your experience and what you want to try. We reply within 2 working days with a suggestion.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--white" href="../Contact/contact.html">Contact us</a>
+          <a class="btn btn--light" href="tel:+60300000000">Call +60 3-0000 0000</a>
         </div>
       </div>
     </section>
@@ -210,7 +242,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
+          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
           <address>
             Firehawk Adventures Sdn. Bhd.<br>
             Company no. 202401012345 (1234567-X)<br>
@@ -264,7 +296,7 @@
       <button class="btn btn--small" type="button" data-consent="essential">Use essential only</button>
       <button class="btn btn--small" type="button" data-consent="all">Accept optional cookies</button>
     </div>
-    <p class="small" style="margin:0.75rem 0 0"><a href="../Legal/cookies.html">Read the Cookie Policy</a></p>
+    <a class="btn btn--ghost btn--small btn--block" href="../Legal/cookies.html" style="margin-top:0.75rem">Read the Cookie Policy</a>
   </section>
 </body>
 </html>

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Safety guidance | Firehawk</title>
   <meta name="description" content="How to prepare for an extreme sports session: gear, weather, health, hydration and when to stop.">
-  <meta name="theme-color" content="#f6f3ec">
+  <meta name="theme-color" content="#121a17">
+  <link rel="preload" href="../Assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../Assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../Assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../Assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../Assets/apple-touch-icon.png">
@@ -16,8 +18,8 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
-      <button class="btn btn--ghost btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
+      <button class="btn btn--light btn--small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li class="has-menu">
@@ -45,7 +47,7 @@
   </header>
   <main id="main">
 
-    <section class="page-head">
+    <section class="banner banner--plain">
       <div class="wrap">
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="../Home/home.html">Home</a></li><li aria-current="page">Safety guidance</li></ol></nav>
         <h1>Safety guidance</h1>
@@ -60,7 +62,7 @@
           <div>
             <h2>Wear the gear, and wear it properly</h2>
             <p>We provide all safety gear for your session and check the fit before you start. Keep it on and fastened until your instructor says the session is over.</p>
-            <ul>
+            <ul class="checklist">
               <li>Water sessions: buoyancy aid or life jacket, done up at all times.</li>
               <li>Climbing, skating and motocross: helmet with the strap fastened under your chin.</li>
               <li>Tell us if anything feels loose or rubs. We have spare sizes.</li>
@@ -73,7 +75,7 @@
           <div>
             <h2>Weather decides the day</h2>
             <p>Wind, rain, lightning, swell and river levels all change how safe a session is. Instructors check the forecast the day before and the conditions again on site.</p>
-            <ul>
+            <ul class="checklist">
               <li>We stop all outdoor sessions if there is lightning nearby.</li>
               <li>If we cancel for weather, you choose a new date or a full refund.</li>
               <li>If you are not comfortable with the conditions, tell your instructor. You can stop at any time.</li>
@@ -86,7 +88,7 @@
           <div>
             <h2>Health, water and knowing when to stop</h2>
             <p>Malaysian heat and humidity add up quickly when you are working hard. Drink before you arrive and bring at least 1 litre of water.</p>
-            <ul>
+            <ul class="checklist">
               <li>Tell us before the session about heart conditions, asthma, epilepsy, recent injuries, surgery or pregnancy.</li>
               <li>Do not take part after drinking alcohol. We will not let you start.</li>
               <li>Stop and tell your instructor if you feel dizzy, sick, confused or very tired.</li>
@@ -107,7 +109,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#14201b"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#f59e5b"/></svg><span>Firehawk</span></a>
+          <a class="brand" href="../Home/home.html"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="4" fill="#c8361a"/><path d="M4.5 20.5 16 7l11.5 13.5-6.3-2.9L16 25l-5.2-7.4z" fill="#ffffff"/></svg><span>Firehawk</span></a>
           <address>
             Firehawk Adventures Sdn. Bhd.<br>
             Company no. 202401012345 (1234567-X)<br>
@@ -161,7 +163,7 @@
       <button class="btn btn--small" type="button" data-consent="essential">Use essential only</button>
       <button class="btn btn--small" type="button" data-consent="all">Accept optional cookies</button>
     </div>
-    <p class="small" style="margin:0.75rem 0 0"><a href="../Legal/cookies.html">Read the Cookie Policy</a></p>
+    <a class="btn btn--ghost btn--small btn--block" href="../Legal/cookies.html" style="margin-top:0.75rem">Read the Cookie Policy</a>
   </section>
 </body>
 </html>

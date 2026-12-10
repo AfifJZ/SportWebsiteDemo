@@ -129,6 +129,25 @@
     });
   });
 
+  // ---- Session filter (home page) ----
+  var filterButtons = document.querySelectorAll("[data-filter]");
+  var filterStatus = document.querySelector(".filter-status");
+  filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var value = button.getAttribute("data-filter");
+      var shown = 0;
+      filterButtons.forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === button));
+      });
+      document.querySelectorAll(".card[data-category]").forEach(function (card) {
+        var match = value === "all" || card.getAttribute("data-category") === value;
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (filterStatus) filterStatus.textContent = shown + (shown === 1 ? " session shown" : " sessions shown");
+    });
+  });
+
   // ---- Booking dialog ----
   var dialog = document.getElementById("booking-dialog");
   if (dialog) {
