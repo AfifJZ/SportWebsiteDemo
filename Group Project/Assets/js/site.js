@@ -75,6 +75,7 @@
   function fieldError(field) {
     if (field.validity.valueMissing) {
       if (field.type === "checkbox") return "Tick this box to continue.";
+      if (field.tagName === "SELECT" || field.type === "date") return "Choose " + field.getAttribute("data-label") + ".";
       return "Fill in " + field.getAttribute("data-label") + ".";
     }
     if (field.validity.typeMismatch && field.type === "email") return "Enter an email address like name@example.com.";
